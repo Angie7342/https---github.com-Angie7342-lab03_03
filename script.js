@@ -2,41 +2,76 @@ const input = document.getElementById('todo-input');
 const addBtn = document.getElementById('add-btn');
 const todoList = document.getElementById('todo-list');
 
-// Функція для створення нового завдання
 function addTask() {
     const taskText = input.value.trim();
-    
-    if (taskText === "") {
-        alert("Будь ласка, введіть завдання!");
-        return;
-    }
+    if (taskText === "") return;
 
     const li = document.createElement('li');
+    
+    // Створюємо внутрішню структуру завдання
     li.innerHTML = `
-        <span>${taskText}</span>
+        <span class="task-text">${taskText}</span>
+        <button class="edit-btn">Редагувати</button>
         <button class="delete-btn">Видалити</button>
     `;
 
-    // Додаємо можливість відмічати виконане
-    li.querySelector('span').onclick = function() {
-        li.classList.toggle('completed');
-    };
+    const textSpan = li.querySelector('.task-text');
+    const editBtn = li.querySelector('.edit-btn');
+    const deleteBtn = li.querySelector('.delete-btn');
 
-    li.querySelector('.delete-btn').onclick = function() {
-        li.remove();
-    };
+    // Логіка виконання (викреслення)
+    textSpan.addEventListener('click', () => {
+        if (!li.classList.contains('editing')) {
+            li.classList.toggle('completed');
+        }
+    });
+
+    // Логіка видалення
+    deleteBtn.addEventListener('click', () => li.remove());
+
+    // Логіка редагування
+    editBtn.addEventListener('click', () => {
+        if (li.classList.contains('editing')) {
+            // Збереження 
+            const editInput = li.querySelector('.edit-input');
+            const newText = editInput.value.trim();
+            
+            if (newText !== "") {
+                textSpan.textContent = newText;
+                textSpan.style.display = "block";
+                editInput.remove();
+                li.classList.remove('editing');
+                editBtn.textContent = "Редагувати";
+                editBtn.style.backgroundColor = "#ffc107";
+            }
+        } else {
+            const currentText = textSpan.textContent;
+            const editInput = document.createElement('input');
+            editInput.type = "text";
+            editInput.className = "edit-input";
+            editInput.value = currentText;
+
+            textSpan.style.display = "none";
+            li.insertBefore(editInput, editBtn);
+            li.classList.add('editing');
+            editBtn.textContent = "Зберегти";
+            editBtn.style.backgroundColor = "#28a745";
+            editBtn.style.color = "white";
+
+            // Збереження по Enter всередині інпуту
+            editInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') editBtn.click();
+            });
+            
+            editInput.focus();
+        }
+    });
 
     todoList.appendChild(li);
-
     input.value = "";
 }
 
-// Клік по кнопці
 addBtn.addEventListener('click', addTask);
-
-// Можливість натискання клавіші Enter
 input.addEventListener('keypress', (e) => {
-    if (e.key === 'Enter') {
-        addTask();
-    }
+    if (e.key === 'Enter') addTask();
 });

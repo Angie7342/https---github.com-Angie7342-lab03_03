@@ -43,7 +43,7 @@ button#add-btn {
 }
 
 button#add-btn:hover {
-    background-color: #218838;
+    background-color: #283fa7;
 }
 
 ul {
@@ -51,21 +51,48 @@ ul {
     padding: 0;
 }
 
+
 li {
     background: #fff;
     border-bottom: 1px solid #eee;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding: 10px 5px;
+    padding: 10px;
 }
 
 li span {
-    cursor: pointer;
     flex: 1;
+    cursor: pointer;
+    padding-right: 10px;
 }
 
-/* Клас для виконаних завдань */
+.edit-input {
+    flex: 1;
+    padding: 5px;
+    font-size: 16px;
+    border: 1px solid #28a745;
+    outline: none;
+}
+
+.edit-btn {
+    background: #48b051;
+    color: #ffffff;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    margin-right: 5px;
+}
+
+.delete-btn {
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
 li.completed span {
     text-decoration: line-through;
     color: #888;
