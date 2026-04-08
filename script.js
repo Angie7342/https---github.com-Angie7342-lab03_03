@@ -42,7 +42,6 @@ function addTask() {
                 editInput.remove();
                 li.classList.remove('editing');
                 editBtn.textContent = "Редагувати";
-                editBtn.style.backgroundColor = "#ffc107";
             }
         } else {
             const currentText = textSpan.textContent;
